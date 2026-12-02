@@ -127,6 +127,9 @@ const TABLES = [
     title TEXT, subtitle TEXT, content TEXT,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
   )`,
+  `CREATE TABLE IF NOT EXISTS team_members (
+    id INTEGER PRIMARY KEY DEFAULT 1, data TEXT NOT NULL DEFAULT '[]'
+  )`,
   `CREATE TABLE IF NOT EXISTS media (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     filename TEXT NOT NULL, original_name TEXT,

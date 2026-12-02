@@ -51,7 +51,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <Hero />
+      <Hero profile={profile} description={site.homeHeroDescription} />
       <Section id="about">
         <SectionTitle
           label="معرفی"
