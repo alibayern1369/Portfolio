@@ -1,3 +1,4 @@
+import { parseCtaConfig } from "@/lib/cta-config";
 import { parseFooterConfig } from "@/lib/footer-config";
 import { NextResponse } from "next/server";
 import { getSession, requireAdmin } from "@/lib/auth";
@@ -35,6 +36,7 @@ export async function GET() {
       footer_tagline: settings?.footer_tagline || "",
       footer_copyright: settings?.footer_copyright || "",
       footer_config: parseFooterConfig(settings?.footer_config),
+      cta_config: parseCtaConfig(settings?.cta_config),
       content_font_size: settings?.content_font_size || "base",
       content_text_align: settings?.content_text_align || "right",
       site_url: settings?.site_url || "",
@@ -92,6 +94,7 @@ export async function PUT(request: Request) {
         footer_tagline = ?,
         footer_copyright = ?,
         footer_config = ?,
+        cta_config = ?,
         content_font_size = ?,
         content_text_align = ?,
         google_site_verification = ?,
@@ -137,6 +140,7 @@ export async function PUT(request: Request) {
         d.footer_tagline || "",
         d.footer_copyright || "",
         JSON.stringify(parseFooterConfig(d.footer_config ?? (await queryOne("SELECT footer_config FROM site_settings WHERE id = 1"))?.footer_config)),
+        JSON.stringify(parseCtaConfig(d.cta_config ?? (await queryOne("SELECT cta_config FROM site_settings WHERE id = 1"))?.cta_config)),
         d.content_font_size || "base",
         d.content_text_align || "right",
         d.google_site_verification || "",

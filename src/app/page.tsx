@@ -1,3 +1,4 @@
+import { getCtaConfig } from "@/lib/content";
 export const dynamic = "force-dynamic";
 
 import type { Metadata } from "next";
@@ -110,7 +111,7 @@ export default async function HomePage() {
           </div>
         )}
       </Section>
-      <Section><CTA name={profile.name} title={site.homeCtaTitle} description={site.homeCtaDescription} buttonText={site.homeCtaButtonText} /></Section>
+      <Section><CTA config={await getCtaConfig()} page="home" /></Section>
     </>
   );
 }

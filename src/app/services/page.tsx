@@ -1,3 +1,4 @@
+import { getCtaConfig } from "@/lib/content";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -5,7 +6,7 @@ import { Section } from "@/components/section";
 import { SectionTitle } from "@/components/section-title";
 import { ServicesGrid } from "@/components/services-grid";
 import { CTA } from "@/components/cta";
-import { getProfile, getServices } from "@/lib/content";
+import { getServices } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +16,6 @@ export const metadata: Metadata = {
 };
 
 export default async function ServicesPage() {
-  const profile = await getProfile();
   const services = await getServices();
 
   return (
@@ -37,7 +37,7 @@ export default async function ServicesPage() {
         </div>
       </Section>
       <Section>
-        <CTA name={profile.name} />
+        <CTA config={await getCtaConfig()} page="services" />
       </Section>
     </div>
   );

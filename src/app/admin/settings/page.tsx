@@ -1,5 +1,9 @@
 "use client";
 
+import { CtaEditor } from "@/components/admin/cta-editor";
+import { defaultCtaConfig, parseCtaConfig, type CtaConfig } from "@/lib/cta-config";
+"use client";
+
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AdminShell } from "@/components/admin/admin-shell";
@@ -39,6 +43,7 @@ interface SettingsData {
   footer_tagline: string;
   footer_copyright: string;
   footer_config: FooterConfig;
+  cta_config: CtaConfig;
   content_font_size: "sm" | "base" | "lg" | "xl";
   content_text_align: "right" | "left" | "center" | "justify";
   google_site_verification: string;
@@ -88,6 +93,7 @@ export default function AdminSettingsPage() {
     footer_tagline: "",
     footer_copyright: "",
     footer_config: defaultFooterConfig,
+    cta_config: defaultCtaConfig,
     content_font_size: "base",
     content_text_align: "right",
     google_site_verification: "",
@@ -139,6 +145,7 @@ export default function AdminSettingsPage() {
             footer_tagline: res.settings.footer_tagline || "",
             footer_copyright: res.settings.footer_copyright || "",
             footer_config: parseFooterConfig(res.settings.footer_config),
+            cta_config: parseCtaConfig(res.settings.cta_config),
             content_font_size: res.settings.content_font_size || "base",
             content_text_align: res.settings.content_text_align || "right",
             google_site_verification: res.settings.google_site_verification || "",
@@ -220,6 +227,7 @@ export default function AdminSettingsPage() {
           </div>
         </div>
 
+        <CtaEditor value={data.cta_config} onChange={cta_config => setData({ ...data, cta_config })} />
         <div id="homepage-content" className="rounded-2xl border border-border bg-card p-4 sm:p-6">
           <h2 className="mb-4 font-semibold">محتوای صفحه اصلی</h2>
           <div className="grid gap-6">
@@ -292,18 +300,9 @@ export default function AdminSettingsPage() {
                 <textarea value={data.home_testimonials_description} onChange={e => setData({ ...data, home_testimonials_description: e.target.value })} rows={2} className="w-full px-4 py-3 bg-background border border-border rounded-xl resize-none" />
               </div>
             </div>
-            <div>
-              <label className="block text-sm font-medium mb-2">عنوان CTA</label>
-              <input value={data.home_cta_title} onChange={e => setData({ ...data, home_cta_title: e.target.value })} className="w-full px-4 py-3 bg-background border border-border rounded-xl" />
-            </div>
-            <div>
-              <label className="block text-sm font-medium mb-2">توضیحات CTA</label>
-              <textarea value={data.home_cta_description} onChange={e => setData({ ...data, home_cta_description: e.target.value })} rows={2} className="w-full px-4 py-3 bg-background border border-border rounded-xl resize-none" />
-            </div>
-            <div>
-              <label className="block text-sm font-medium mb-2">متن دکمه CTA</label>
-              <input value={data.home_cta_button_text} onChange={e => setData({ ...data, home_cta_button_text: e.target.value })} className="w-full px-4 py-3 bg-background border border-border rounded-xl" />
-            </div>
+
+
+
           </div>
         </div>
 

@@ -1,3 +1,4 @@
+import { parseCtaConfig } from "@/lib/cta-config";
 import { parseFooterConfig } from "@/lib/footer-config";
 import db from "@/db";
 import { initDatabase } from "@/db";
@@ -276,4 +277,10 @@ export async function getWeb3FormsAccessKey(): Promise<string> {
     // ignore
   }
   return (process.env.WEB3FORMS_ACCESS_KEY || "").trim();
+}
+
+export async function getCtaConfig() {
+  await ensureDb();
+  const result = await db.execute("SELECT cta_config FROM site_settings WHERE id = 1");
+  return parseCtaConfig(result.rows[0]?.cta_config);
 }

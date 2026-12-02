@@ -163,6 +163,7 @@ const SETTINGS_MIGRATIONS = [
   "ALTER TABLE site_settings ADD COLUMN footer_tagline TEXT",
   "ALTER TABLE site_settings ADD COLUMN footer_copyright TEXT",
   "ALTER TABLE site_settings ADD COLUMN footer_config TEXT",
+  "ALTER TABLE site_settings ADD COLUMN cta_config TEXT",
   "ALTER TABLE site_settings ADD COLUMN content_font_size TEXT DEFAULT 'base'",
   "ALTER TABLE site_settings ADD COLUMN content_text_align TEXT DEFAULT 'right'",
   "ALTER TABLE site_settings ADD COLUMN home_projects_count INTEGER DEFAULT 6",

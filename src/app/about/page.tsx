@@ -1,3 +1,4 @@
+import { getCtaConfig } from "@/lib/content";
 ﻿import type { Metadata } from "next";
 import { Section } from "@/components/section";
 import { SectionTitle } from "@/components/section-title";
@@ -15,5 +16,5 @@ export default async function AboutPage() {
  {team.settings.introEnabled && about.content && <Section><div className="mx-auto max-w-4xl rounded-3xl border border-border bg-card p-6 md:p-10"><Markdown content={about.content}/></div></Section>}
  {team.settings.teamEnabled && members.length>0 && <Section><SectionTitle title={team.settings.teamTitle} description={team.settings.teamDescription}/><div className="grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">{members.map(m=><TeamCard key={m.id} member={m}/>)}</div></Section>}
  {team.settings.skillsEnabled && <Section><SectionTitle label={team.settings.skillsLabel} title={team.settings.skillsTitle} description={team.settings.skillsDescription}/><SkillsGrid categories={skills.categories}/></Section>}
- {team.settings.ctaEnabled && <Section><CTA name="کیش لند وب" title={team.settings.ctaTitle} description={team.settings.ctaDescription} buttonText={team.settings.ctaButtonText}/></Section>}</div>;
+ <Section><CTA config={await getCtaConfig()} page="about" /></Section></div>;
 }
