@@ -2,7 +2,6 @@
 
 import { CtaEditor } from "@/components/admin/cta-editor";
 import { defaultCtaConfig, parseCtaConfig, type CtaConfig } from "@/lib/cta-config";
-"use client";
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
