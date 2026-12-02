@@ -25,7 +25,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.7,
     }));
-    return [...staticPages, ...projectUrls];
+    const { getTeam } = await import("@/lib/team-data");
+    const team = await getTeam();
+    const teamUrls: MetadataRoute.Sitemap = team.members.filter(m => m.published).map(m => ({ url: `${siteUrl}/about/team/${encodeURIComponent(m.slug)}`, changeFrequency: "monthly", priority: 0.6 }));
+    return [...staticPages, ...projectUrls, ...teamUrls];
   } catch {
     return [
       { url: siteUrl, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
